@@ -1,0 +1,83 @@
+{
+  "models": [
+    {
+      "hrid": "albert-gemma",
+      "model_name": "gemma-4-31b-it",
+      "human_readable_name": "Gemma 4 (polyvalent, lit les images)",
+      "provider_name": "albert",
+      "profile": null,
+      "settings": {},
+      "is_active": true,
+      "supports_image": true,
+      "icon": null,
+      "system_prompt": "settings.AI_AGENT_INSTRUCTIONS",
+      "tools": [],
+      "max_token_context": 131072
+    },
+    {
+      "hrid": "albert-gpt-oss",
+      "model_name": "gpt-oss-120b",
+      "human_readable_name": "GPT-OSS 120B (raisonnement)",
+      "provider_name": "albert",
+      "profile": null,
+      "settings": {},
+      "is_active": true,
+      "supports_image": false,
+      "icon": null,
+      "system_prompt": "settings.AI_AGENT_INSTRUCTIONS",
+      "tools": [],
+      "max_token_context": 131072
+    },
+    {
+      "hrid": "albert-ministral",
+      "model_name": "ministral-3-8b-instruct-2512",
+      "human_readable_name": "Ministral 3 (léger)",
+      "provider_name": "albert",
+      "profile": null,
+      "settings": {},
+      "is_active": true,
+      "supports_image": true,
+      "icon": null,
+      "system_prompt": "settings.AI_AGENT_INSTRUCTIONS",
+      "tools": [],
+      "max_token_context": 262144
+    },
+    {
+      "hrid": "albert-deepseek",
+      "model_name": "deepseek-v4-flash-0731",
+      "human_readable_name": "DeepSeek V4 Flash (code)",
+      "provider_name": "albert",
+      "profile": null,
+      "settings": {},
+      "is_active": true,
+      "supports_image": false,
+      "icon": null,
+      "system_prompt": "settings.AI_AGENT_INSTRUCTIONS",
+      "tools": [],
+      "max_token_context": 131072
+    },
+    {
+      "hrid": "albert-resume",
+      "model_name": "gemma-4-31b-it",
+      "human_readable_name": "Résumé",
+      "provider_name": "albert",
+      "profile": null,
+      "settings": {},
+      "is_active": false,
+      "supports_image": false,
+      "icon": null,
+      "system_prompt": "settings.SUMMARIZATION_SYSTEM_PROMPT",
+      "tools": [],
+      "max_token_context": 131072
+    }
+  ],
+  "providers": [
+    {
+      "hrid": "albert",
+      "base_url": "https://albert.api.etalab.gouv.fr/v1",
+      "api_key": "settings.ALBERT_API_KEY",
+      "kind": "openai",
+      "co2_handling": "albert"
+    }
+  ]
+}

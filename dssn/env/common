@@ -1,0 +1,30 @@
+# Réglages DSSN, lus après ceux d'origine (mots de passe de développement seulement).
+DJANGO_SETTINGS_MODULE=dssn_conversations.settings
+DJANGO_LANGUAGE_CODE=fr-fr
+# Connexion : celle de Docs (même compte, même session).
+OIDC_OP_JWKS_ENDPOINT=http://nginx:8083/realms/impress/protocol/openid-connect/certs
+OIDC_OP_AUTHORIZATION_ENDPOINT=http://localhost:8083/realms/impress/protocol/openid-connect/auth
+OIDC_OP_TOKEN_ENDPOINT=http://nginx:8083/realms/impress/protocol/openid-connect/token
+OIDC_OP_USER_ENDPOINT=http://nginx:8083/realms/impress/protocol/openid-connect/userinfo
+OIDC_RP_CLIENT_ID=impress
+# « eidas1 » (niveau de sécurité français) est inconnu ici, et ferait redemander le mot de passe.
+OIDC_AUTH_REQUEST_EXTRA_PARAMS={}
+OIDC_REDIRECT_ALLOWED_HOSTS=["http://localhost:8083","http://localhost:3400"]
+# Docs : « Modifier dans Docs », et lecture des liens de documents collés.
+DOCS_BASE_URL=http://localhost:3000/
+OIDC_STORE_ACCESS_TOKEN=True
+OIDC_STORE_REFRESH_TOKEN=True
+FEATURE_FLAG_DOCS_LINK_FETCHING=ENABLED
+# IA : Albert. Modèles dans src/backend/dssn_conversations/albert.json
+LLM_CONFIGURATION_FILE_PATH=/app/dssn_conversations/albert.json
+LLM_DEFAULT_MODEL_HRID=albert-gemma
+LLM_SUMMARIZATION_MODEL_HRID=albert-resume
+FEATURE_FLAG_DOCUMENT_UPLOAD=ENABLED
+FEATURE_FLAG_PRESENTATION_GENERATION=ENABLED
+FILE_UPLOAD_MODE=presigned_url
+FILE_TO_LLM_MODE=backend_base64
+# Lecture des PDF scannés : voir src/backend/dssn_conversations/ocr.py
+RAG_DOCUMENT_PARSER=dssn_conversations.ocr.AlbertOcrParser
+OCR_HRID=albert-gemma
+OCR_MODEL=lightonocr-3-4b
+OCR_BATCH_PAGES=1

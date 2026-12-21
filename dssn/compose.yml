@@ -1,0 +1,80 @@
+# Réglages DSSN ajoutés à compose.yml : ports qui laissent la place à Docs, Meet et
+# Dictaphone, connexion et documents partagés avec Docs, IA par Albert.
+# Lancement : bash dssn/bin/conversations.sh demarrer
+name: conversations-dssn
+
+x-env: &env
+  # Copie des réglages d'origine avec les ports DSSN (faite par conversations.sh).
+  - data/dssn/common
+  - env.d/development/postgresql
+  - dssn/env/common
+  # Clé Albert, ignorée par git.
+  - env.d/development/albert.local
+
+services:
+  postgresql:
+    ports: !override ["127.0.0.1:16632:5432"]
+    volumes: ["postgresql:/var/lib/postgresql/data"]
+  mailcatcher:
+    ports: !override ["127.0.0.1:1481:1080"]
+  objectstorage:
+    ports: !override ["127.0.0.1:9400:9000", "127.0.0.1:9401:9001"]
+  app-dev:
+    image: conversations-dssn:backend
+    env_file: *env
+    ports: !override ["127.0.0.1:8471:8000"]
+    # Jamais « lasuite-network » : nginx de Docs y cherche son propre « app-dev ».
+    networks: !override
+      default:
+  celery-dev:
+    image: conversations-dssn:backend
+    # Deux tâches à la fois : par défaut une par processeur, soit 3 Go de mémoire.
+    command: ["celery", "-A", "conversations.celery_app", "worker", "-l", "INFO", "--concurrency=2"]
+    env_file: *env
+    networks: !override
+      default:
+  nginx:
+    ports: !override ["127.0.0.1:8483:8083"]
+    networks: !override
+      default:
+    # Le Keycloak de Conversations n'est pas lancé : porte-docs mène à celui de Docs.
+    depends_on: !override [app-dev, porte-docs]
+  frontend:
+    image: conversations-dssn:frontend
+    build:
+      context: .
+      dockerfile: ./src/frontend/Dockerfile
+      target: frontend-production
+      args:
+        API_ORIGIN: "http://localhost:8471"
+    ports: ["127.0.0.1:3400:3000"]
+  # Seul point de passage vers Docs : ses documents et son serveur de connexion.
+  porte-docs:
+    image: caddy:2-alpine
+    volumes:
+      - ./dssn/docs.Caddyfile:/etc/caddy/Caddyfile:ro
+    networks:
+      default:
+        aliases: [keycloak]
+      docs:
+  # Conversations n'accepte pour Docs que https ou « localhost », la même adresse pour
+  # le serveur et le navigateur. Ce relais ouvre localhost:3000 dans app-dev.
+  pont-docs:
+    image: caddy:2-alpine
+    command: caddy reverse-proxy --from http://localhost:3000 --to porte-docs:3000
+    network_mode: "service:app-dev"
+    depends_on:
+      app-dev:
+        condition: service_started
+        # Le relais vit dans app-dev : il redémarre avec lui.
+        restart: true
+      porte-docs:
+        condition: service_started
+
+volumes:
+  postgresql:
+
+networks:
+  docs:
+    name: lasuite-network
+    external: true
