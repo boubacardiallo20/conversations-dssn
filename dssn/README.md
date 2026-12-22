@@ -32,7 +32,13 @@ bash dssn/bin/conversations.sh preparer      # première fois, et après une mis
 bash dssn/bin/conversations.sh relier-docs   # une seule fois : règle Docs et le redémarre
 bash dssn/bin/conversations.sh demarrer      # http://localhost:3400
 bash dssn/bin/conversations.sh arreter       # rien n'est supprimé
+bash dssn/bin/conversations.sh developper    # interface en mode développement (même adresse)
+bash dssn/bin/conversations.sh tests …       # tests du serveur, ex. : tests chat/tests/test_calculator.py
+bash dssn/bin/conversations.sh tests-interface   # tests de l'interface (mode développement lancé)
 ```
+
+**Apprendre le code, étape par étape :** [apprendre/](apprendre/README.md), 13
+chapitres avec exercices.
 
 Compte : **le même que Docs**, `impress` / `impress`. Qui est déjà connecté à Docs
 l'est aussi ici.
